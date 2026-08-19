@@ -9,7 +9,6 @@ from collections.abc import Sequence
 
 import sqlalchemy as sa
 ${imports if imports else ""}
-
 from alembic import op
 
 revision: str = ${repr(up_revision)}
