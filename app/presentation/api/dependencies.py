@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -22,39 +24,41 @@ from app.infrastructure.repositories.sqlalchemy_venda_repository import (
     SQLAlchemyVendaRepository,
 )
 
+DbSession = Annotated[AsyncSession, Depends(get_db_session)]
+
 
 def get_cadastrar_veiculo_use_case(
-    session: AsyncSession = Depends(get_db_session),
+    session: DbSession,
 ) -> CadastrarVeiculoUseCase:
     return CadastrarVeiculoUseCase(SQLAlchemyVeiculoRepository(session))
 
 
 def get_editar_veiculo_use_case(
-    session: AsyncSession = Depends(get_db_session),
+    session: DbSession,
 ) -> EditarVeiculoUseCase:
     return EditarVeiculoUseCase(SQLAlchemyVeiculoRepository(session))
 
 
 def get_buscar_veiculo_use_case(
-    session: AsyncSession = Depends(get_db_session),
+    session: DbSession,
 ) -> BuscarVeiculoUseCase:
     return BuscarVeiculoUseCase(SQLAlchemyVeiculoRepository(session))
 
 
 def get_listar_a_venda_use_case(
-    session: AsyncSession = Depends(get_db_session),
+    session: DbSession,
 ) -> ListarVeiculosAVendaUseCase:
     return ListarVeiculosAVendaUseCase(SQLAlchemyVeiculoRepository(session))
 
 
 def get_listar_vendidos_use_case(
-    session: AsyncSession = Depends(get_db_session),
+    session: DbSession,
 ) -> ListarVeiculosVendidosUseCase:
     return ListarVeiculosVendidosUseCase(SQLAlchemyVeiculoRepository(session))
 
 
 def get_efetuar_venda_use_case(
-    session: AsyncSession = Depends(get_db_session),
+    session: DbSession,
 ) -> EfetuarVendaUseCase:
     return EfetuarVendaUseCase(
         SQLAlchemyVeiculoRepository(session),
@@ -63,7 +67,7 @@ def get_efetuar_venda_use_case(
 
 
 def get_processar_webhook_use_case(
-    session: AsyncSession = Depends(get_db_session),
+    session: DbSession,
 ) -> ProcessarWebhookPagamentoUseCase:
     return ProcessarWebhookPagamentoUseCase(
         SQLAlchemyVeiculoRepository(session),
