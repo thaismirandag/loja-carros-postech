@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: loja-carros
+data:
+  POSTGRES_USER: loja
+  POSTGRES_DB: loja_carros
